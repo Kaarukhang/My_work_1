@@ -1,0 +1,48 @@
+Key Features:
+
+Uses dictionary mapping for habit scoring (weights positive vs. negative behaviors).
+
+Evaluates user input against dynamic score ranges (0–100 scale with safety nets for negative scores).
+
+Direct, no-nonsense feedback output based on performance metrics.
+Key Features:
+
+dict={"workout":10, "study":10, "discipline":10, "binge_watched":-10, "Doomscrolling":-10, "no workout":-10, "no study":-10, "no discipline":-10, "no binge_watched":10, "no Doomscrolling":10}
+std=input("if you stduied today enter study, else no study: ")
+wrk=input("if you worked out today enter workout, else no workout: ")
+dsc=input("if you were disciplined today enter discipline, else no discipline: ")
+bng=input("if you binged watch today enter binge_watched: ")
+dms=input("if you doomscrolled today enter doomscrolling, else no doomscrolling: ")
+if std =="study":
+  sval=dict["study"]
+else:
+  sval=dict["no study"]
+if wrk=="workout":
+  wval=dict["workout"]
+else:
+  wval=dict["no workout"]
+if dsc=="discipline":
+  dval=dict["discipline"]
+else:
+  dval=dict["no discipline"]
+if bng=="binge_watched":
+  bval=dict["binge_watched"]
+else:
+  bval=dict["no binge_watched"]
+if dms=="doomscrolling":
+  dsval=dict["Doomscrolling"]
+else:
+  dsval=dict["no Doomscrolling"]
+score=sval+ wval+ dval+ bval+ dsval
+print("your score out of 100 is: ", score)
+if score<=25 and score>=0:
+  print("Day was not good you need to work  on yourself, keep working.")
+elif score<=50 and score>=26:
+  print("day was half good but half bad, you are doing pretty well.")
+elif score<=75 and score>=51:
+  print("Day went pretty good, You did better than most.")
+elif score<=100 and score>=76:
+  print("exceptional performance, keep going like this!")
+else:
+  print("maybe you had a rough day, its okay")
+print("thanks for visiting us.")       
